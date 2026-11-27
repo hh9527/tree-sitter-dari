@@ -976,8 +976,17 @@
       "type": "SEQ",
       "members": [
         {
-          "type": "STRING",
-          "value": "unwrap_or"
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "STRING",
+              "value": "unwrap_or"
+            },
+            {
+              "type": "STRING",
+              "value": "lookup"
+            }
+          ]
         },
         {
           "type": "STRING",
@@ -1008,8 +1017,17 @@
             "value": "."
           },
           {
-            "type": "STRING",
-            "value": "unwrap_or"
+            "type": "CHOICE",
+            "members": [
+              {
+                "type": "STRING",
+                "value": "unwrap_or"
+              },
+              {
+                "type": "STRING",
+                "value": "lookup"
+              }
+            ]
           },
           {
             "type": "STRING",

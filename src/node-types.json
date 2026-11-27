@@ -2908,6 +2908,10 @@
     "named": false
   },
   {
+    "type": "lookup",
+    "named": false
+  },
+  {
     "type": "null",
     "named": true
   },
