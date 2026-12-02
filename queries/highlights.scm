@@ -33,7 +33,7 @@
 ((node tag: (tag_name) @tag) (#match? @tag "^[a-z]"))
 ((node tag: (tag_name) @constructor) (#match? @constructor "^[A-Z]"))
 (attribute name: (identifier) @attribute)
-["=" "|>" "::" "&" "||" "&&" "==" "!=" "<" ">" "<=" ">=" "+" "-" "*" "/" "%" "!"] @operator
+["=" "|>" "::" "&" "||" "&&" "==" "!=" "in" "<" ">" "<=" ">=" "+" "-" "*" "/" "%" "!"] @operator
 ["(" ")" "[" "]" "{" "}"] @punctuation.bracket
 ["," ";" ":" "."] @punctuation.delimiter
 "Some" @constructor
