@@ -489,6 +489,10 @@
             "named": false
           },
           {
+            "type": "in",
+            "named": false
+          },
+          {
             "type": "||",
             "named": false
           }
@@ -2142,7 +2146,7 @@
         "required": true,
         "types": [
           {
-            "type": "query",
+            "type": "query_local",
             "named": false
           },
           {
@@ -2904,6 +2908,10 @@
     "named": false
   },
   {
+    "type": "in",
+    "named": false
+  },
+  {
     "type": "let",
     "named": false
   },
@@ -2920,7 +2928,7 @@
     "named": true
   },
   {
-    "type": "query",
+    "type": "query_local",
     "named": false
   },
   {

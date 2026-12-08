@@ -5,34 +5,34 @@ type Device = Identity & Metrics;
 data devices: Table(Device) = source("devices");
 type Params = Schema({floor: Float});
 data request: Params = input();
-data top = query! {
+data top = query_local! {
     let a = from(devices);
     let projected = a |> filter(a.cpu > request.floor)
       |> project({id: a.id, name: a.name, cpu: a.cpu});
     projected
       |> order_by(desc(projected.cpu))
-      |> take(5)
+      |> truncate(5)
 };
-data summary = query! {
+data summary = query_local! {
     let a = from(top);
     let projected = a |> project({n: count(), average: avg(a.cpu)});
     projected |> take_opt()
 };
-data highest = query! {
+data highest = query_local! {
     let a = from(top);
     let projected = a |> project({cpu: a.cpu});
     projected
       |> order_by(desc(projected.cpu))
       |> take_opt()
 };
-data best_device = query! {
+data best_device = query_local! {
     let a = from(top);
     let projected = a |> project({id: a.id, cpu: a.cpu});
     projected
       |> order_by(desc(projected.cpu))
       |> take_opt()
 };
-data average = query! {
+data average = query_local! {
     let a = from(top);
     let projected = a |> project({cpu: avg(a.cpu)});
     projected

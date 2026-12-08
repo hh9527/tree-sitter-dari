@@ -3,6 +3,6 @@ data rows = query_remote! {
     let projected = a |> project({id: a.alarm_csn, severity: a.alarm_severity});
     projected
       |> order_by(asc(a.alarm_csn))
-      |> take(10)
+      |> truncate(10)
 };
 answer tree! { Answer [Table(data = rows)] };

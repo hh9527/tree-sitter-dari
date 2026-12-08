@@ -38,7 +38,7 @@ module.exports=grammar({
   postfix_unwrap_or:$=>prec.left(PREC.access,seq(field('value',$._expression),'.',choice('unwrap_or','lookup'),'!',$.arguments)),
   unary_expression:$=>prec(PREC.unary,seq('-',field('argument',$._expression))),
   binary_expression:$=>choice(...[[PREC.or,'||'],[PREC.and,'&&'],[PREC.equality,'=='],[PREC.equality,'!='],[PREC.equality,'in'],...['<','>','<=','>='].map(o=>[PREC.comparison,o]),...['+','-'].map(o=>[PREC.additive,o]),...['*','/','%'].map(o=>[PREC.multiplicative,o])].map(([level,op])=>prec.left(level,seq(field('left',$._expression),field('operator',op),field('right',$._expression))))),
-  query_expression:$=>seq(field('macro',choice('query','query_remote')),'!','{',repeat($.let_declaration),field('result',$._plan_expression),optional(';'),'}'),
+  query_expression:$=>seq(field('macro',choice('query_remote','query_local')),'!','{',repeat($.let_declaration),field('result',$._plan_expression),optional(';'),'}'),
   _plan_expression:$=>choice($._expression,$.pipeline_expression),
   pipeline_expression:$=>prec.left(PREC.pipe,seq(field('input',$._expression),repeat1(seq('|>',field('operation',$._expression))))),
   let_declaration:$=>seq('let',field('name',$.identifier),'=',field('value',$._plan_expression),';'),

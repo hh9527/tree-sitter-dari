@@ -9,9 +9,9 @@ data rows = query_remote! {
       |> filter(a.alarm_occur_utc_raw < end)
       |> project({severity:a.alarm_severity,total:a.alarm_count});
     projected
-      |> order_by(asc(projected.severity)) |> take(10)
+      |> order_by(asc(projected.severity)) |> truncate(10)
 };
-data summary = query! {
+data summary = query_local! {
     let r = from(rows);
     let projected = r |> project({total:sum(r.total)});
     projected |> take_opt()
@@ -26,9 +26,9 @@ report report = tree! { Report(title = "告警构成") [
     p ["告警总数：",UseValue(ref = summary_total)],
     PieChart(data = rows, spec = {
     x:$.severity,value:$.total,title:"最近三个完整日告警构成",
-    allow_no_data:True,style:{labels:True}
+    style:{labels:True}
 }),Table(data = rows, spec = {
-    columns:["severity","total"],labels:{severity:"严重级别",total:"告警数"},allow_no_data:True
+    columns:["severity","total"],labels:{severity:"严重级别",total:"告警数"}
 })
 ]};
 answer tree! { Answer [UseReport(ref = report)]};
