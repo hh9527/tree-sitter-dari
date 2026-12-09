@@ -1,0 +1,2 @@
+data values = [1, 2];
+data invalid = values[1.5];

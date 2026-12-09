@@ -1,0 +1,14 @@
+data rows = query_remote! {
+    let d = from(ic::DEVICE_ALL, ic::NETWORK_DEVICE, ic::SERVER_DEVICE);
+    let out = d |> filter(unwrap_or!(d.sn == "SN-001", False))
+        |> project({name: d.name, kind: d._kind});
+    out |> order_by(asc(out.name)) |> truncate(20)
+};
+data chart = query_remote! {
+    let a = from(demo::Samples);
+    let out = a |> project({day: a.day, label: a.label, value: a.metric});
+    out |> pivot({index: $.day, columns: $.label, values: $.value, max_rows: 30, max_columns: 4})
+};
+data labels = ["one", "two"];
+data second = labels[1];
+answer tree! { Answer [Table(data = rows)] };
