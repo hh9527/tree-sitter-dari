@@ -1,7 +1,7 @@
 data rows = query_remote! {
     let d = from(ic::DEVICE_ALL, ic::NETWORK_DEVICE, ic::SERVER_DEVICE);
     let out = d |> filter(unwrap_or!(d.sn == "SN-001", False))
-        |> project({name: d.name, kind: d._kind});
+        |> project({name: d.name, kind: d.resource_kind});
     out |> order_by(asc(out.name)) |> truncate(20)
 };
 data chart = query_remote! {
