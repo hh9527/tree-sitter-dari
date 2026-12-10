@@ -4,7 +4,9 @@
 ((scoped_identifier (identifier) @type) (#match? @type "^[A-Z]"))
 ((scoped_identifier (identifier) @constant .) (#match? @constant "^[A-Z]"))
 ["type" "data" "report" "answer" "if" "else" "let" "do"] @keyword
-["query_remote" "query_local" "context" "tree" "as" "unwrap_or" "lookup"] @function.macro
+["query_remote" "query_local" "context" "tree" "as" "lookup" "from_union"] @function.macro
+(typed_call "union_all" @function.macro)
+(unwrap_or_pipe "unwrap_or" @function.call)
 (comment) @comment
 (string) @string
 (escape_sequence) @constant.character.escape

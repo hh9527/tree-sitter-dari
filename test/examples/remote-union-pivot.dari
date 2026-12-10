@@ -1,6 +1,6 @@
 data rows = query_remote! {
-    let d = from(ic::DEVICE_ALL, ic::NETWORK_DEVICE, ic::SERVER_DEVICE);
-    let out = d |> filter(unwrap_or!(d.sn == "SN-001", False))
+    let d = from_union!(ic::DeviceBase, [ic::NETWORK_DEVICE, ic::SERVER_DEVICE]);
+    let out = d |> filter((d.sn == "SN-001") |> unwrap_or(False))
         |> project({name: d.name, kind: d.resource_kind});
     out |> order_by(asc(out.name)) |> truncate(20)
 };

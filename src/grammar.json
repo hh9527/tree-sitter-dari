@@ -462,6 +462,14 @@
         {
           "type": "SYMBOL",
           "name": "postfix_unwrap_or"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "unwrap_or_pipe"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "typed_call"
         }
       ]
     },
@@ -792,6 +800,15 @@
                   },
                   "named": true,
                   "value": "identifier"
+                },
+                {
+                  "type": "ALIAS",
+                  "content": {
+                    "type": "STRING",
+                    "value": "union_all"
+                  },
+                  "named": true,
+                  "value": "identifier"
                 }
               ]
             }
@@ -981,15 +998,85 @@
       "type": "SEQ",
       "members": [
         {
+          "type": "STRING",
+          "value": "lookup"
+        },
+        {
+          "type": "STRING",
+          "value": "!"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "arguments"
+        }
+      ]
+    },
+    "unwrap_or_pipe": {
+      "type": "PREC_LEFT",
+      "value": 0,
+      "content": {
+        "type": "SEQ",
+        "members": [
+          {
+            "type": "FIELD",
+            "name": "value",
+            "content": {
+              "type": "SYMBOL",
+              "name": "_expression"
+            }
+          },
+          {
+            "type": "STRING",
+            "value": "|>"
+          },
+          {
+            "type": "STRING",
+            "value": "unwrap_or"
+          },
+          {
+            "type": "STRING",
+            "value": "("
+          },
+          {
+            "type": "FIELD",
+            "name": "fallback",
+            "content": {
+              "type": "SYMBOL",
+              "name": "_expression"
+            }
+          },
+          {
+            "type": "CHOICE",
+            "members": [
+              {
+                "type": "STRING",
+                "value": ","
+              },
+              {
+                "type": "BLANK"
+              }
+            ]
+          },
+          {
+            "type": "STRING",
+            "value": ")"
+          }
+        ]
+      }
+    },
+    "typed_call": {
+      "type": "SEQ",
+      "members": [
+        {
           "type": "CHOICE",
           "members": [
             {
               "type": "STRING",
-              "value": "unwrap_or"
+              "value": "from_union"
             },
             {
               "type": "STRING",
-              "value": "lookup"
+              "value": "union_all"
             }
           ]
         },
@@ -1022,17 +1109,8 @@
             "value": "."
           },
           {
-            "type": "CHOICE",
-            "members": [
-              {
-                "type": "STRING",
-                "value": "unwrap_or"
-              },
-              {
-                "type": "STRING",
-                "value": "lookup"
-              }
-            ]
+            "type": "STRING",
+            "value": "lookup"
           },
           {
             "type": "STRING",
@@ -2139,7 +2217,12 @@
       "name": "comment"
     }
   ],
-  "conflicts": [],
+  "conflicts": [
+    [
+      "unwrap_or_pipe",
+      "pipeline_expression"
+    ]
+  ],
   "precedences": [],
   "externals": [],
   "inline": [],
