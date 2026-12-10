@@ -525,6 +525,10 @@
             "named": false
           },
           {
+            "type": "not_in",
+            "named": false
+          },
+          {
             "type": "||",
             "named": false
           }
@@ -3306,6 +3310,10 @@
   },
   {
     "type": "lookup",
+    "named": false
+  },
+  {
+    "type": "not_in",
     "named": false
   },
   {
