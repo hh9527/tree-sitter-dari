@@ -11,19 +11,9 @@ data rows = query_remote! {
     projected
       |> order_by(asc(projected.severity)) |> truncate(10)
 };
-data summary = query_local! {
-    let r = from(rows);
-    let projected = r |> project({total:sum(r.total)});
-    projected |> take_opt()
-};
-
-
-data summary_total = map_opt(summary, $.total);
-
 report report = tree! { Report(title = "告警构成") [
     h1 ["最近三个完整日告警构成"],
     p ["口径：客户端日历时区，三个完整日，按发生时间筛选，全量告警聚合"],
-    p ["告警总数：",UseValue(ref = summary_total)],
     PieChart(data = rows, spec = {
     x:$.severity,value:$.total,title:"最近三个完整日告警构成",
     style:{labels:True}

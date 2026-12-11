@@ -1,0 +1,1 @@
+data rows=query_local! {from(input)};

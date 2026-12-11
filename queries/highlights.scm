@@ -4,7 +4,7 @@
 ((scoped_identifier (identifier) @type) (#match? @type "^[A-Z]"))
 ((scoped_identifier (identifier) @constant .) (#match? @constant "^[A-Z]"))
 ["type" "data" "report" "answer" "if" "else" "let" "do"] @keyword
-["query_remote" "query_local" "context" "tree" "as" "lookup" "from_union"] @function.macro
+["query_remote" "context" "tree" "as" "lookup" "from_union" "union_all"] @function.macro
 (typed_call "union_all" @function.macro)
 (unwrap_or_pipe "unwrap_or" @function.call)
 (comment) @comment
@@ -35,7 +35,7 @@
 ((node tag: (tag_name) @tag) (#match? @tag "^[a-z]"))
 ((node tag: (tag_name) @constructor) (#match? @constructor "^[A-Z]"))
 (attribute name: (identifier) @attribute)
-["=" "|>" "::" "&" "||" "&&" "==" "!=" "in" "<" ">" "<=" ">=" "+" "-" "*" "/" "%" "!"] @operator
+["=" "|>" "::" "&" "||" "&&" "==" "!=" "in" "not_in" "<" ">" "<=" ">=" "+" "-" "*" "/" "%" "!"] @operator
 ["(" ")" "[" "]" "{" "}"] @punctuation.bracket
 ["," ";" ":" "."] @punctuation.delimiter
 "Some" @constructor

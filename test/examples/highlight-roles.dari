@@ -1,3 +1,4 @@
+data eligible = !(1 not_in [1, 2]);
 type Sample = Schema({ value: Option(Float) });
 data ctx = context! { now: Context::Now };
 data period = CalendarUnit::Week;

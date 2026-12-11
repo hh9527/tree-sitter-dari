@@ -2,18 +2,12 @@
 type Params = Schema({floor: ic::CpuFloor});
 data request: Params = input();
 
-data readings = query_remote! {
-    let a = from(ic::device_kpi);
+data highest = query_remote! {
+    let a = from(ic::NETWORK_DEVICE_KPI);
     let selected = a |> group_by_identity(a)
       |> filter(a.cpu_usage > request.floor);
     let output = project({device:selected.device_kpi_res_id,cpu:selected.cpu_usage});
-    output |> order_by(desc(output.cpu)) |> truncate(5)
-};
-
-data highest = query_local! {
-    let a = from(readings);
-    let output = project({cpu:a.cpu});
-    output |> order_by(desc(output.cpu)) |> take_opt()
+    output |> order_by(desc(output.cpu)) |> top(1) |> into_opt()
 };
 
 data highest_cpu = map_opt(highest, $.cpu);

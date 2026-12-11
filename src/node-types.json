@@ -525,6 +525,10 @@
             "named": false
           },
           {
+            "type": "not_in",
+            "named": false
+          },
+          {
             "type": "||",
             "named": false
           }
@@ -2282,10 +2286,6 @@
         "required": true,
         "types": [
           {
-            "type": "query_local",
-            "named": false
-          },
-          {
             "type": "query_remote",
             "named": false
           }
@@ -3309,16 +3309,16 @@
     "named": false
   },
   {
+    "type": "not_in",
+    "named": false
+  },
+  {
     "type": "null",
     "named": true
   },
   {
     "type": "number",
     "named": true
-  },
-  {
-    "type": "query_local",
-    "named": false
   },
   {
     "type": "query_remote",
