@@ -1030,8 +1030,17 @@
             "value": "|>"
           },
           {
-            "type": "STRING",
-            "value": "unwrap_or"
+            "type": "CHOICE",
+            "members": [
+              {
+                "type": "STRING",
+                "value": "unwrap_or"
+              },
+              {
+                "type": "STRING",
+                "value": "or"
+              }
+            ]
           },
           {
             "type": "STRING",

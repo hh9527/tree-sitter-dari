@@ -8,4 +8,5 @@ data rows=query_remote! {
 };
 data first=query_remote! {let r=from(ic::NETWORK_DEVICE_KPI);let r=r |> project({cpu:r.cpu_usage});r |> into_opt()};
 report full=tree! {Report [p ["CPU",UseValue(ref=threshold)]]};
+data selected = map_opt(first, $.cpu) |> or(map_opt(first, $.cpu));
 answer tree! {Answer [if let Some(r)=first [p [UseValue(ref =r.cpu)]] else [p ["无数据"]],UseReport(ref=full)]};

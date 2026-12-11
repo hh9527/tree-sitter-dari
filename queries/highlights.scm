@@ -6,7 +6,7 @@
 ["type" "data" "report" "answer" "if" "else" "let" "do"] @keyword
 ["query_remote" "context" "tree" "as" "lookup" "from_union" "union_all"] @function.macro
 (typed_call "union_all" @function.macro)
-(unwrap_or_pipe "unwrap_or" @function.call)
+(unwrap_or_pipe ["unwrap_or" "or"] @function.call)
 (comment) @comment
 (string) @string
 (escape_sequence) @constant.character.escape
