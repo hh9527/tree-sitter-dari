@@ -8,12 +8,11 @@ data rows = query_remote! {
     let projected = previous |> pair(current)
       |> connect(ic::relations::device_kpi_of_device,p,previous)
       |> connect(ic::relations::device_kpi_of_device,c,current)
-      |> group_by_identity(previous)
-      |> group_by_identity(current)
       |> filter(p.device_kpi_ts_raw >= weeks[0].start.date_time_utc)
       |> filter(p.device_kpi_ts_raw < weeks[0].end.date_time_utc)
       |> filter(c.device_kpi_ts_raw >= weeks[1].start.date_time_utc)
       |> filter(c.device_kpi_ts_raw < weeks[1].end.date_time_utc)
+      |> group_by({before:previous,after:current})
       |> project({device:current.device_name,before:p.cpu_usage,after:c.cpu_usage});
     projected
       |> order_by(desc(growth_rate(projected.after,projected.before)))
