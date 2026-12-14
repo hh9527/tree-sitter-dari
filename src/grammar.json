@@ -469,6 +469,10 @@
         },
         {
           "type": "SYMBOL",
+          "name": "into_opt_pipe"
+        },
+        {
+          "type": "SYMBOL",
           "name": "typed_call"
         }
       ]
@@ -1010,6 +1014,39 @@
           "name": "arguments"
         }
       ]
+    },
+    "into_opt_pipe": {
+      "type": "PREC_LEFT",
+      "value": 0,
+      "content": {
+        "type": "SEQ",
+        "members": [
+          {
+            "type": "FIELD",
+            "name": "value",
+            "content": {
+              "type": "SYMBOL",
+              "name": "identifier"
+            }
+          },
+          {
+            "type": "STRING",
+            "value": "|>"
+          },
+          {
+            "type": "STRING",
+            "value": "into_opt"
+          },
+          {
+            "type": "STRING",
+            "value": "("
+          },
+          {
+            "type": "STRING",
+            "value": ")"
+          }
+        ]
+      }
     },
     "unwrap_or_pipe": {
       "type": "PREC_LEFT",
@@ -1820,40 +1857,44 @@
       ]
     },
     "pipeline_expression": {
-      "type": "PREC_LEFT",
-      "value": 0,
+      "type": "PREC_DYNAMIC",
+      "value": 1,
       "content": {
-        "type": "SEQ",
-        "members": [
-          {
-            "type": "FIELD",
-            "name": "input",
-            "content": {
-              "type": "SYMBOL",
-              "name": "_expression"
-            }
-          },
-          {
-            "type": "REPEAT1",
-            "content": {
-              "type": "SEQ",
-              "members": [
-                {
-                  "type": "STRING",
-                  "value": "|>"
-                },
-                {
-                  "type": "FIELD",
-                  "name": "operation",
-                  "content": {
-                    "type": "SYMBOL",
-                    "name": "_expression"
+        "type": "PREC_LEFT",
+        "value": 0,
+        "content": {
+          "type": "SEQ",
+          "members": [
+            {
+              "type": "FIELD",
+              "name": "input",
+              "content": {
+                "type": "SYMBOL",
+                "name": "_expression"
+              }
+            },
+            {
+              "type": "REPEAT1",
+              "content": {
+                "type": "SEQ",
+                "members": [
+                  {
+                    "type": "STRING",
+                    "value": "|>"
+                  },
+                  {
+                    "type": "FIELD",
+                    "name": "operation",
+                    "content": {
+                      "type": "SYMBOL",
+                      "name": "_expression"
+                    }
                   }
-                }
-              ]
+                ]
+              }
             }
-          }
-        ]
+          ]
+        }
       }
     },
     "let_declaration": {
@@ -2352,6 +2393,10 @@
     }
   ],
   "conflicts": [
+    [
+      "_expression",
+      "into_opt_pipe"
+    ],
     [
       "unwrap_or_pipe",
       "pipeline_expression"

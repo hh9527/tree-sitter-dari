@@ -1,0 +1,1 @@
+data value = map_opt(rows |> into_opt(), $.n) |> unwrap_or(0);

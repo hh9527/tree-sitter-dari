@@ -3,7 +3,7 @@ const PREC={pipe:0,or:1,and:2,equality:3,comparison:4,additive:5,multiplicative:
 const commaSep=r=>optional(seq(r,repeat(seq(',',r)),optional(',')));
 module.exports=grammar({
  name:'dari',extras:$=>[/\s/,$.comment],word:$=>$.identifier,
- conflicts:$=>[[$.unwrap_or_pipe,$.pipeline_expression]],
+ conflicts:$=>[[$._expression,$.into_opt_pipe],[$.unwrap_or_pipe,$.pipeline_expression]],
  rules:{
   source_file:$=>repeat($._declaration),
   _declaration:$=>choice($.type_declaration,$.data_declaration,$.report_declaration,$.answer_declaration),
@@ -17,7 +17,7 @@ module.exports=grammar({
   schema_type:$=>seq('Schema','(','{',commaSep($.schema_field),'}',')'),
   schema_field:$=>seq(field('name',choice($.identifier,$.string)),':',field('type',$._type)),
   intersection_type:$=>prec.left(seq(field('left',$._type),'&',field('right',$._type))),
-  _expression:$=>choice($.identifier,$.scoped_identifier,$.number,$.string,$.boolean,$.null,$.array,$.object,$.parenthesized_expression,$.call_expression,$.member_expression,$.subscript_expression,$.unary_expression,$.binary_expression,$.query_expression,$.context_expression,$.projection_expression,$.do_expression,$.tree_expression,$.postfix_binding,$.unwrap_or_expression,$.postfix_unwrap_or,$.unwrap_or_pipe,$.typed_call),
+  _expression:$=>choice($.identifier,$.scoped_identifier,$.number,$.string,$.boolean,$.null,$.array,$.object,$.parenthesized_expression,$.call_expression,$.member_expression,$.subscript_expression,$.unary_expression,$.binary_expression,$.query_expression,$.context_expression,$.projection_expression,$.do_expression,$.tree_expression,$.postfix_binding,$.unwrap_or_expression,$.postfix_unwrap_or,$.unwrap_or_pipe,$.into_opt_pipe,$.typed_call),
   identifier:_=>/[A-Za-z_][A-Za-z_0-9]*/,
   scoped_identifier:$=>seq($.identifier,repeat1(seq('::',$.identifier))),
   number:_=>/\d+(?:\.\d+)?/,
@@ -36,6 +36,7 @@ module.exports=grammar({
   subscript_expression:$=>prec.left(PREC.access,seq(field('object',$._expression),'[',field('index',alias(/\d+/,$.number)),']')),
   postfix_binding:$=>prec.left(PREC.access,seq(field('value',$._expression),'.','as','!','(',field('name',$.identifier),')')),
   unwrap_or_expression:$=>seq('lookup','!',$.arguments),
+  into_opt_pipe:$=>prec.left(PREC.pipe,seq(field('value',$.identifier),'|>','into_opt','(',')')),
   unwrap_or_pipe:$=>prec.left(PREC.pipe,seq(field('value',$._expression),'|>',choice('unwrap_or','or'),'(',field('fallback',$._expression),optional(','),')')),
   typed_call:$=>seq(choice('from_union','union_all'),'!',alias($.union_arguments,$.arguments)),
   union_arguments:$=>seq('(',choice($.identifier,$.scoped_identifier),repeat($.trait_constraint),',',$._expression,optional(','),')'),
@@ -45,7 +46,7 @@ module.exports=grammar({
   binary_expression:$=>choice(...[[PREC.or,'||'],[PREC.and,'&&'],[PREC.equality,'=='],[PREC.equality,'!='],[PREC.equality,'in'],[PREC.equality,'not_in'],...['<','>','<=','>='].map(o=>[PREC.comparison,o]),...['+','-'].map(o=>[PREC.additive,o]),...['*','/','%'].map(o=>[PREC.multiplicative,o])].map(([level,op])=>prec.left(level,seq(field('left',$._expression),field('operator',op),field('right',$._expression))))),
   query_expression:$=>seq(field('macro','query_remote'),'!','{',repeat($.let_declaration),field('result',$._plan_expression),optional(';'),'}'),
   _plan_expression:$=>choice($._expression,$.pipeline_expression),
-  pipeline_expression:$=>prec.left(PREC.pipe,seq(field('input',$._expression),repeat1(seq('|>',field('operation',$._expression))))),
+  pipeline_expression:$=>prec.dynamic(1,prec.left(PREC.pipe,seq(field('input',$._expression),repeat1(seq('|>',field('operation',$._expression)))))),
   let_declaration:$=>seq('let',field('name',$.identifier),'=',field('value',$._plan_expression),';'),
   do_expression:$=>seq('do','{',repeat($.let_declaration),field('result',$._expression),optional(';'),'}'),
   context_expression:$=>seq('context','!',$.object),
