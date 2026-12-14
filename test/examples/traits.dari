@@ -1,0 +1,6 @@
+data rows = query_remote! {
+    let d = from_union!(demo::Base + demo::WithParts + ?demo::WithSensors, demo::Base::ALL);
+    let r = d |> project({id:d.id, parts:count(d.parts), sensors:count(d.sensors)});
+    r |> order_by(asc(r.id)) |> top(10)
+};
+answer tree! { Answer [Table(data=rows)] };
