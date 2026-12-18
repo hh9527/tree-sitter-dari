@@ -1002,8 +1002,17 @@
       "type": "SEQ",
       "members": [
         {
-          "type": "STRING",
-          "value": "lookup"
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "STRING",
+              "value": "lookup"
+            },
+            {
+              "type": "STRING",
+              "value": "convert"
+            }
+          ]
         },
         {
           "type": "STRING",
@@ -1247,8 +1256,17 @@
             "value": "."
           },
           {
-            "type": "STRING",
-            "value": "lookup"
+            "type": "CHOICE",
+            "members": [
+              {
+                "type": "STRING",
+                "value": "lookup"
+              },
+              {
+                "type": "STRING",
+                "value": "convert"
+              }
+            ]
           },
           {
             "type": "STRING",
