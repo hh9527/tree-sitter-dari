@@ -1817,7 +1817,7 @@
           "name": "macro",
           "content": {
             "type": "STRING",
-            "value": "query_remote"
+            "value": "query"
           }
         },
         {

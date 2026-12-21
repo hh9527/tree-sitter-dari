@@ -1,4 +1,4 @@
-data rows = query_remote! {
+data rows = query! {
     let frame = from(ic::frame);
     let device = from(ic::device);
     let projected = frame |> connect(ic::relations::frame_belongs_to_device,frame,device)

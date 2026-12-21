@@ -74,7 +74,7 @@ enum ts_symbol_identifiers {
   anon_sym_STAR = 52,
   anon_sym_SLASH = 53,
   anon_sym_PERCENT = 54,
-  anon_sym_query_remote = 55,
+  anon_sym_query = 55,
   anon_sym_let = 56,
   anon_sym_do = 57,
   anon_sym_context = 58,
@@ -203,7 +203,7 @@ static const char * const ts_symbol_names[] = {
   [anon_sym_STAR] = "*",
   [anon_sym_SLASH] = "/",
   [anon_sym_PERCENT] = "%",
-  [anon_sym_query_remote] = "query_remote",
+  [anon_sym_query] = "query",
   [anon_sym_let] = "let",
   [anon_sym_do] = "do",
   [anon_sym_context] = "context",
@@ -332,7 +332,7 @@ static const TSSymbol ts_symbol_map[] = {
   [anon_sym_STAR] = anon_sym_STAR,
   [anon_sym_SLASH] = anon_sym_SLASH,
   [anon_sym_PERCENT] = anon_sym_PERCENT,
-  [anon_sym_query_remote] = anon_sym_query_remote,
+  [anon_sym_query] = anon_sym_query,
   [anon_sym_let] = anon_sym_let,
   [anon_sym_do] = anon_sym_do,
   [anon_sym_context] = anon_sym_context,
@@ -626,7 +626,7 @@ static const TSSymbolMetadata ts_symbol_metadata[] = {
     .visible = true,
     .named = false,
   },
-  [anon_sym_query_remote] = {
+  [anon_sym_query] = {
     .visible = true,
     .named = false,
   },
@@ -2134,16 +2134,16 @@ static bool ts_lex_keywords(TSLexer *lexer, TSStateId state) {
       if (lookahead == 'c') ADVANCE(107);
       END_STATE();
     case 95:
-      if (lookahead == '_') ADVANCE(108);
+      ACCEPT_TOKEN(anon_sym_query);
       END_STATE();
     case 96:
-      if (lookahead == 't') ADVANCE(109);
+      if (lookahead == 't') ADVANCE(108);
       END_STATE();
     case 97:
-      if (lookahead == '_') ADVANCE(110);
+      if (lookahead == '_') ADVANCE(109);
       END_STATE();
     case 98:
-      if (lookahead == 'p') ADVANCE(111);
+      if (lookahead == 'p') ADVANCE(110);
       END_STATE();
     case 99:
       ACCEPT_TOKEN(anon_sym_Schema);
@@ -2152,16 +2152,16 @@ static bool ts_lex_keywords(TSLexer *lexer, TSStateId state) {
       ACCEPT_TOKEN(anon_sym_answer);
       END_STATE();
     case 101:
-      if (lookahead == 't') ADVANCE(112);
+      if (lookahead == 't') ADVANCE(111);
       END_STATE();
     case 102:
-      if (lookahead == 't') ADVANCE(113);
+      if (lookahead == 't') ADVANCE(112);
       END_STATE();
     case 103:
-      if (lookahead == 'n') ADVANCE(114);
+      if (lookahead == 'n') ADVANCE(113);
       END_STATE();
     case 104:
-      if (lookahead == 'p') ADVANCE(115);
+      if (lookahead == 'p') ADVANCE(114);
       END_STATE();
     case 105:
       ACCEPT_TOKEN(anon_sym_lookup);
@@ -2170,82 +2170,61 @@ static bool ts_lex_keywords(TSLexer *lexer, TSStateId state) {
       ACCEPT_TOKEN(anon_sym_not_in);
       END_STATE();
     case 107:
-      if (lookahead == 't') ADVANCE(116);
+      if (lookahead == 't') ADVANCE(115);
       END_STATE();
     case 108:
-      if (lookahead == 'r') ADVANCE(117);
-      END_STATE();
-    case 109:
       ACCEPT_TOKEN(anon_sym_report);
       END_STATE();
+    case 109:
+      if (lookahead == 'a') ADVANCE(116);
+      END_STATE();
     case 110:
-      if (lookahead == 'a') ADVANCE(118);
+      if (lookahead == '_') ADVANCE(117);
       END_STATE();
     case 111:
-      if (lookahead == '_') ADVANCE(119);
-      END_STATE();
-    case 112:
       ACCEPT_TOKEN(anon_sym_context);
       END_STATE();
-    case 113:
+    case 112:
       ACCEPT_TOKEN(anon_sym_convert);
       END_STATE();
+    case 113:
+      if (lookahead == 'i') ADVANCE(118);
+      END_STATE();
     case 114:
-      if (lookahead == 'i') ADVANCE(120);
+      if (lookahead == 't') ADVANCE(119);
       END_STATE();
     case 115:
-      if (lookahead == 't') ADVANCE(121);
-      END_STATE();
-    case 116:
       ACCEPT_TOKEN(anon_sym_project);
       END_STATE();
+    case 116:
+      if (lookahead == 'l') ADVANCE(120);
+      END_STATE();
     case 117:
-      if (lookahead == 'e') ADVANCE(122);
+      if (lookahead == 'o') ADVANCE(121);
       END_STATE();
     case 118:
-      if (lookahead == 'l') ADVANCE(123);
+      if (lookahead == 'o') ADVANCE(122);
       END_STATE();
     case 119:
-      if (lookahead == 'o') ADVANCE(124);
-      END_STATE();
-    case 120:
-      if (lookahead == 'o') ADVANCE(125);
-      END_STATE();
-    case 121:
       ACCEPT_TOKEN(anon_sym_into_opt);
       END_STATE();
+    case 120:
+      if (lookahead == 'l') ADVANCE(123);
+      END_STATE();
+    case 121:
+      if (lookahead == 'r') ADVANCE(124);
+      END_STATE();
     case 122:
-      if (lookahead == 'm') ADVANCE(126);
+      if (lookahead == 'n') ADVANCE(125);
       END_STATE();
     case 123:
-      if (lookahead == 'l') ADVANCE(127);
-      END_STATE();
-    case 124:
-      if (lookahead == 'r') ADVANCE(128);
-      END_STATE();
-    case 125:
-      if (lookahead == 'n') ADVANCE(129);
-      END_STATE();
-    case 126:
-      if (lookahead == 'o') ADVANCE(130);
-      END_STATE();
-    case 127:
       ACCEPT_TOKEN(anon_sym_union_all);
       END_STATE();
-    case 128:
+    case 124:
       ACCEPT_TOKEN(anon_sym_unwrap_or);
       END_STATE();
-    case 129:
+    case 125:
       ACCEPT_TOKEN(anon_sym_from_union);
-      END_STATE();
-    case 130:
-      if (lookahead == 't') ADVANCE(131);
-      END_STATE();
-    case 131:
-      if (lookahead == 'e') ADVANCE(132);
-      END_STATE();
-    case 132:
-      ACCEPT_TOKEN(anon_sym_query_remote);
       END_STATE();
     default:
       return false;
@@ -2584,7 +2563,7 @@ static const uint16_t ts_parse_table[LARGE_STATE_COUNT][SYMBOL_COUNT] = {
     [anon_sym_STAR] = ACTIONS(1),
     [anon_sym_SLASH] = ACTIONS(1),
     [anon_sym_PERCENT] = ACTIONS(1),
-    [anon_sym_query_remote] = ACTIONS(1),
+    [anon_sym_query] = ACTIONS(1),
     [anon_sym_let] = ACTIONS(1),
     [anon_sym_do] = ACTIONS(1),
     [anon_sym_context] = ACTIONS(1),
@@ -2637,7 +2616,7 @@ static const uint16_t ts_small_parse_table[] = {
     ACTIONS(39), 1,
       anon_sym_from_union,
     ACTIONS(41), 1,
-      anon_sym_query_remote,
+      anon_sym_query,
     ACTIONS(43), 1,
       anon_sym_let,
     ACTIONS(45), 1,
@@ -2712,7 +2691,7 @@ static const uint16_t ts_small_parse_table[] = {
     ACTIONS(39), 1,
       anon_sym_from_union,
     ACTIONS(41), 1,
-      anon_sym_query_remote,
+      anon_sym_query,
     ACTIONS(43), 1,
       anon_sym_let,
     ACTIONS(45), 1,
@@ -2783,7 +2762,7 @@ static const uint16_t ts_small_parse_table[] = {
     ACTIONS(39), 1,
       anon_sym_from_union,
     ACTIONS(41), 1,
-      anon_sym_query_remote,
+      anon_sym_query,
     ACTIONS(43), 1,
       anon_sym_let,
     ACTIONS(45), 1,
@@ -2855,7 +2834,7 @@ static const uint16_t ts_small_parse_table[] = {
     ACTIONS(39), 1,
       anon_sym_from_union,
     ACTIONS(41), 1,
-      anon_sym_query_remote,
+      anon_sym_query,
     ACTIONS(43), 1,
       anon_sym_let,
     ACTIONS(45), 1,
@@ -2931,7 +2910,7 @@ static const uint16_t ts_small_parse_table[] = {
     ACTIONS(39), 1,
       anon_sym_from_union,
     ACTIONS(41), 1,
-      anon_sym_query_remote,
+      anon_sym_query,
     ACTIONS(45), 1,
       anon_sym_do,
     ACTIONS(47), 1,
@@ -2997,7 +2976,7 @@ static const uint16_t ts_small_parse_table[] = {
     ACTIONS(39), 1,
       anon_sym_from_union,
     ACTIONS(41), 1,
-      anon_sym_query_remote,
+      anon_sym_query,
     ACTIONS(45), 1,
       anon_sym_do,
     ACTIONS(47), 1,
@@ -3067,7 +3046,7 @@ static const uint16_t ts_small_parse_table[] = {
     ACTIONS(39), 1,
       anon_sym_from_union,
     ACTIONS(41), 1,
-      anon_sym_query_remote,
+      anon_sym_query,
     ACTIONS(45), 1,
       anon_sym_do,
     ACTIONS(47), 1,
@@ -3136,7 +3115,7 @@ static const uint16_t ts_small_parse_table[] = {
     ACTIONS(39), 1,
       anon_sym_from_union,
     ACTIONS(41), 1,
-      anon_sym_query_remote,
+      anon_sym_query,
     ACTIONS(45), 1,
       anon_sym_do,
     ACTIONS(47), 1,
@@ -3205,7 +3184,7 @@ static const uint16_t ts_small_parse_table[] = {
     ACTIONS(39), 1,
       anon_sym_from_union,
     ACTIONS(41), 1,
-      anon_sym_query_remote,
+      anon_sym_query,
     ACTIONS(45), 1,
       anon_sym_do,
     ACTIONS(47), 1,
@@ -3274,7 +3253,7 @@ static const uint16_t ts_small_parse_table[] = {
     ACTIONS(39), 1,
       anon_sym_from_union,
     ACTIONS(41), 1,
-      anon_sym_query_remote,
+      anon_sym_query,
     ACTIONS(45), 1,
       anon_sym_do,
     ACTIONS(47), 1,
@@ -3343,7 +3322,7 @@ static const uint16_t ts_small_parse_table[] = {
     ACTIONS(39), 1,
       anon_sym_from_union,
     ACTIONS(41), 1,
-      anon_sym_query_remote,
+      anon_sym_query,
     ACTIONS(45), 1,
       anon_sym_do,
     ACTIONS(47), 1,
@@ -3412,7 +3391,7 @@ static const uint16_t ts_small_parse_table[] = {
     ACTIONS(39), 1,
       anon_sym_from_union,
     ACTIONS(41), 1,
-      anon_sym_query_remote,
+      anon_sym_query,
     ACTIONS(45), 1,
       anon_sym_do,
     ACTIONS(47), 1,
@@ -3481,7 +3460,7 @@ static const uint16_t ts_small_parse_table[] = {
     ACTIONS(39), 1,
       anon_sym_from_union,
     ACTIONS(41), 1,
-      anon_sym_query_remote,
+      anon_sym_query,
     ACTIONS(45), 1,
       anon_sym_do,
     ACTIONS(47), 1,
@@ -3550,7 +3529,7 @@ static const uint16_t ts_small_parse_table[] = {
     ACTIONS(39), 1,
       anon_sym_from_union,
     ACTIONS(41), 1,
-      anon_sym_query_remote,
+      anon_sym_query,
     ACTIONS(45), 1,
       anon_sym_do,
     ACTIONS(47), 1,
@@ -3617,7 +3596,7 @@ static const uint16_t ts_small_parse_table[] = {
     ACTIONS(39), 1,
       anon_sym_from_union,
     ACTIONS(41), 1,
-      anon_sym_query_remote,
+      anon_sym_query,
     ACTIONS(45), 1,
       anon_sym_do,
     ACTIONS(47), 1,
@@ -3684,7 +3663,7 @@ static const uint16_t ts_small_parse_table[] = {
     ACTIONS(39), 1,
       anon_sym_from_union,
     ACTIONS(41), 1,
-      anon_sym_query_remote,
+      anon_sym_query,
     ACTIONS(45), 1,
       anon_sym_do,
     ACTIONS(47), 1,
@@ -3751,7 +3730,7 @@ static const uint16_t ts_small_parse_table[] = {
     ACTIONS(39), 1,
       anon_sym_from_union,
     ACTIONS(41), 1,
-      anon_sym_query_remote,
+      anon_sym_query,
     ACTIONS(45), 1,
       anon_sym_do,
     ACTIONS(47), 1,
@@ -3818,7 +3797,7 @@ static const uint16_t ts_small_parse_table[] = {
     ACTIONS(39), 1,
       anon_sym_from_union,
     ACTIONS(41), 1,
-      anon_sym_query_remote,
+      anon_sym_query,
     ACTIONS(45), 1,
       anon_sym_do,
     ACTIONS(47), 1,
@@ -3885,7 +3864,7 @@ static const uint16_t ts_small_parse_table[] = {
     ACTIONS(39), 1,
       anon_sym_from_union,
     ACTIONS(41), 1,
-      anon_sym_query_remote,
+      anon_sym_query,
     ACTIONS(45), 1,
       anon_sym_do,
     ACTIONS(47), 1,
@@ -3952,7 +3931,7 @@ static const uint16_t ts_small_parse_table[] = {
     ACTIONS(39), 1,
       anon_sym_from_union,
     ACTIONS(41), 1,
-      anon_sym_query_remote,
+      anon_sym_query,
     ACTIONS(45), 1,
       anon_sym_do,
     ACTIONS(47), 1,
@@ -4019,7 +3998,7 @@ static const uint16_t ts_small_parse_table[] = {
     ACTIONS(39), 1,
       anon_sym_from_union,
     ACTIONS(41), 1,
-      anon_sym_query_remote,
+      anon_sym_query,
     ACTIONS(45), 1,
       anon_sym_do,
     ACTIONS(47), 1,
@@ -4086,7 +4065,7 @@ static const uint16_t ts_small_parse_table[] = {
     ACTIONS(39), 1,
       anon_sym_from_union,
     ACTIONS(41), 1,
-      anon_sym_query_remote,
+      anon_sym_query,
     ACTIONS(45), 1,
       anon_sym_do,
     ACTIONS(47), 1,
@@ -4153,7 +4132,7 @@ static const uint16_t ts_small_parse_table[] = {
     ACTIONS(39), 1,
       anon_sym_from_union,
     ACTIONS(41), 1,
-      anon_sym_query_remote,
+      anon_sym_query,
     ACTIONS(45), 1,
       anon_sym_do,
     ACTIONS(47), 1,
@@ -4220,7 +4199,7 @@ static const uint16_t ts_small_parse_table[] = {
     ACTIONS(39), 1,
       anon_sym_from_union,
     ACTIONS(41), 1,
-      anon_sym_query_remote,
+      anon_sym_query,
     ACTIONS(45), 1,
       anon_sym_do,
     ACTIONS(47), 1,
@@ -4287,7 +4266,7 @@ static const uint16_t ts_small_parse_table[] = {
     ACTIONS(39), 1,
       anon_sym_from_union,
     ACTIONS(41), 1,
-      anon_sym_query_remote,
+      anon_sym_query,
     ACTIONS(45), 1,
       anon_sym_do,
     ACTIONS(47), 1,
@@ -4354,7 +4333,7 @@ static const uint16_t ts_small_parse_table[] = {
     ACTIONS(39), 1,
       anon_sym_from_union,
     ACTIONS(41), 1,
-      anon_sym_query_remote,
+      anon_sym_query,
     ACTIONS(45), 1,
       anon_sym_do,
     ACTIONS(47), 1,
@@ -4421,7 +4400,7 @@ static const uint16_t ts_small_parse_table[] = {
     ACTIONS(39), 1,
       anon_sym_from_union,
     ACTIONS(41), 1,
-      anon_sym_query_remote,
+      anon_sym_query,
     ACTIONS(45), 1,
       anon_sym_do,
     ACTIONS(47), 1,
@@ -4488,7 +4467,7 @@ static const uint16_t ts_small_parse_table[] = {
     ACTIONS(39), 1,
       anon_sym_from_union,
     ACTIONS(41), 1,
-      anon_sym_query_remote,
+      anon_sym_query,
     ACTIONS(45), 1,
       anon_sym_do,
     ACTIONS(47), 1,
@@ -4555,7 +4534,7 @@ static const uint16_t ts_small_parse_table[] = {
     ACTIONS(39), 1,
       anon_sym_from_union,
     ACTIONS(41), 1,
-      anon_sym_query_remote,
+      anon_sym_query,
     ACTIONS(45), 1,
       anon_sym_do,
     ACTIONS(47), 1,
@@ -4622,7 +4601,7 @@ static const uint16_t ts_small_parse_table[] = {
     ACTIONS(39), 1,
       anon_sym_from_union,
     ACTIONS(41), 1,
-      anon_sym_query_remote,
+      anon_sym_query,
     ACTIONS(45), 1,
       anon_sym_do,
     ACTIONS(47), 1,
@@ -4689,7 +4668,7 @@ static const uint16_t ts_small_parse_table[] = {
     ACTIONS(39), 1,
       anon_sym_from_union,
     ACTIONS(41), 1,
-      anon_sym_query_remote,
+      anon_sym_query,
     ACTIONS(45), 1,
       anon_sym_do,
     ACTIONS(47), 1,
@@ -5055,7 +5034,7 @@ static const uint16_t ts_small_parse_table[] = {
       anon_sym_lookup,
       anon_sym_convert,
       anon_sym_from_union,
-      anon_sym_query_remote,
+      anon_sym_query,
       anon_sym_do,
       anon_sym_context,
       anon_sym_tree,
@@ -6427,7 +6406,7 @@ static const uint16_t ts_small_parse_table[] = {
       anon_sym_lookup,
       anon_sym_convert,
       anon_sym_from_union,
-      anon_sym_query_remote,
+      anon_sym_query,
       anon_sym_let,
       anon_sym_do,
       anon_sym_context,

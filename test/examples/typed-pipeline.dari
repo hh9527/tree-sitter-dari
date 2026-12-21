@@ -2,11 +2,11 @@ type Id=struct(String);
 type Device=Schema({id:Id,cpu:Option(Percent)}) & Schema({name:String});
 data ctx=context! {now:Context::Now,tz:Context::ClientTz};
 data threshold=do {let n=40.0;n+2.0};
-data rows=query_remote! {
+data rows=query! {
  from(ic::device_kpi).as!(r) |> project({cpu:r.cpu_usage}).as!(r)
  |> order_by(desc(r.cpu)) |> truncate(10)
 };
-data first=query_remote! {let r=from(ic::NETWORK_DEVICE_KPI);let r=r |> project({cpu:r.cpu_usage});r |> into_opt()};
+data first=query! {let r=from(ic::NETWORK_DEVICE_KPI);let r=r |> project({cpu:r.cpu_usage});r |> into_opt()};
 report full=tree! {Report [p ["CPU",UseValue(ref=threshold)]]};
 data selected = map_opt(first, $.cpu) |> or(map_opt(first, $.cpu));
 answer tree! {Answer [if let Some(r)=first [p [UseValue(ref =r.cpu)]] else [p ["无数据"]],UseReport(ref=full)]};

@@ -2,7 +2,7 @@
 type Params = Schema({floor: ic::CpuFloor});
 data request: Params = input();
 
-data highest = query_remote! {
+data highest = query! {
     let a = from(ic::NETWORK_DEVICE_KPI);
     let selected = a |> filter(a.cpu_usage > request.floor) |> group_by(a);
     let output = selected |> project({device:selected.device_kpi_res_id,cpu:selected.cpu_usage});

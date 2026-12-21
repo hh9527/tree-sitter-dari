@@ -3,7 +3,7 @@ data ctx = context! { epoch_millis: Context::Now , time_zone: Context::ClientTz 
 data windows = time_windows(ctx, {unit:TimeUnit::Day,count:3,mode:WindowMode::Complete});
 data start = windows[0].start.epoch_millis;
 data end = windows[2].end.epoch_millis;
-data rows = query_remote! {
+data rows = query! {
     let a = from(ic::current_alarm);
     let projected = a |> filter(a.alarm_occur_utc_raw >= start)
       |> filter(a.alarm_occur_utc_raw < end)

@@ -1,4 +1,4 @@
-data rows = query_remote! {
+data rows = query! {
     let a = from(ic::current_alarm);
     let projected = a |> project({id: a.alarm_csn, severity: a.alarm_severity});
     projected

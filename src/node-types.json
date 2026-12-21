@@ -2374,7 +2374,7 @@
         "required": true,
         "types": [
           {
-            "type": "query_remote",
+            "type": "query",
             "named": false
           }
         ]
@@ -3460,7 +3460,7 @@
     "named": false
   },
   {
-    "type": "query_remote",
+    "type": "query",
     "named": false
   },
   {
